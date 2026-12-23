@@ -1,4 +1,5 @@
 from dataclasses import dataclass
+from datetime import date
 
 from shop.errors import ShopError
 from shop.money import percent_of
@@ -8,6 +9,7 @@ from shop.money import percent_of
 class Coupon:
     code: str
     percent: int
+    expires_on: date | None = None
 
 
 COUPONS = {
@@ -16,10 +18,12 @@ COUPONS = {
 }
 
 
-def find_coupon(code: str) -> Coupon:
+def find_coupon(code: str, today: date | None = None) -> Coupon:
     coupon = COUPONS.get(code.upper())
     if coupon is None:
         raise ShopError("UNKNOWN_COUPON", f"There is no coupon {code}")
+    if today is not None and coupon.expires_on is not None and today > coupon.expires_on:
+        raise ShopError("COUPON_EXPIRED", f"The coupon {coupon.code} ended on {coupon.expires_on}")
     return coupon
 
 
