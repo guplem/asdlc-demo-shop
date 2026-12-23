@@ -1,6 +1,7 @@
 from dataclasses import dataclass
 
 from shop.errors import ShopError
+from shop.money import percent_of
 
 
 @dataclass(frozen=True)
@@ -24,4 +25,4 @@ def find_coupon(code: str) -> Coupon:
 
 def apply_coupon(amount_cents: int, coupon: Coupon) -> int:
     """The amount after the discount of the coupon."""
-    return amount_cents - int(amount_cents * coupon.percent / 100)
+    return amount_cents - percent_of(amount_cents, coupon.percent)
