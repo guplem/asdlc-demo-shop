@@ -12,7 +12,7 @@ def subtotal(lines: list[tuple[int, int]]) -> int:
 def order_total(lines: list[tuple[int, int]], coupon: Coupon | None = None) -> int:
     """What the customer pays: products, less the coupon, plus shipping."""
     products = subtotal(lines)
-    shipping = 0 if products >= FREE_SHIPPING_FROM_CENTS else SHIPPING_CENTS
     if coupon is not None:
         products = apply_coupon(products, coupon)
+    shipping = 0 if products >= FREE_SHIPPING_FROM_CENTS else SHIPPING_CENTS
     return products + shipping
